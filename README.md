@@ -52,43 +52,21 @@ sudo cp tlack /usr/local/bin/
 
 ## 初期設定
 
-### 1. 設定ファイルの作成
+### 1. セットアップ
 
 ```bash
 tlack init
 ```
 
-設定ファイルが `~/.config/tlack/config.yaml` に作成されます。
+表示されるリンクをクリックしてSlack Appを作成し、User OAuth Tokenを入力してください。
 
-### 2. Slack Appの設定
-
-Slack Appを作成し、認証情報を設定ファイルに記入します。
-
-詳細は [Slack App設定ガイド](docs/slack-app-setup.md) を参照してください。
-
-### 3. 認証
-
-**方法A: OAuth認証（推奨）**
-
-```bash
-tlack login
-```
-
-ブラウザが開き、Slackの認証画面が表示されます。
-
-**方法B: 手動トークン設定**
-
-設定ファイルに直接トークンを記入:
-
-```yaml
-user_token: "xoxp-your-token-here"
-```
-
-### 4. 動作確認
+### 2. 動作確認
 
 ```bash
 tlack status
 ```
+
+詳細は [Slack App設定ガイド](docs/slack-app-setup.md) を参照してください。
 
 ## 使い方
 

@@ -112,50 +112,23 @@ func CreateDefaultConfig() error {
 		return fmt.Errorf("failed to create config directory: %w", err)
 	}
 
-	if _, err := os.Stat(path); err == nil {
-		return fmt.Errorf("config file already exists at %s", path)
-	}
-
 	defaultConfig := `# tlack Configuration
-# Create a Slack App at https://api.slack.com/apps
+# Run 'tlack init' to create a Slack App with pre-configured settings.
 
-# ============================================================
-# OPTION 1: Manual Token Setup (Recommended - Simpler)
-# ============================================================
-# 1. Create a Slack App at https://api.slack.com/apps
-# 2. Go to "OAuth & Permissions" and add User Token Scopes:
-#    channels:history, channels:read, chat:write,
-#    groups:history, groups:read, im:history, im:read, im:write,
-#    mpim:history, mpim:read, users:read, search:read
-# 3. Click "Install to Workspace"
-# 4. Copy the "User OAuth Token" (xoxp-...) and paste below:
-
+# User OAuth Token (required)
+# Get this from: Slack App > OAuth & Permissions > User OAuth Token
 user_token: ""
 
-# ============================================================
-# OPTION 2: OAuth Login (requires HTTPS callback)
-# ============================================================
-# If you want to use 'tlack login' command:
-# 1. Set up ngrok: ngrok http 8080
-# 2. Add the ngrok HTTPS URL to Slack App's Redirect URLs
-# 3. Fill in the credentials below:
+# Default channel for 'tlack post' (Claude Code integration)
+# Use channel ID (e.g., C1234567890) or name (e.g., #claude-logs)
+# log_channel: ""
 
+# ============================================================
+# OAuth Login (optional, for team distribution)
+# ============================================================
 # client_id: ""
 # client_secret: ""
 # redirect_uri: ""  # e.g., https://xxxx.ngrok.io/callback
-
-# ============================================================
-# Optional Settings
-# ============================================================
-
-# App-Level Token for real-time updates via Socket Mode
-# Create at: Your App > Basic Information > App-Level Tokens
-# Requires 'connections:write' scope
-# app_level_token: ""
-
-# Default channel for 'tlack post' command (Claude Code Hooks integration)
-# Use channel ID (e.g., C1234567890) for best reliability
-# log_channel: ""
 `
 	if err := os.WriteFile(path, []byte(defaultConfig), 0600); err != nil {
 		return fmt.Errorf("failed to write config file: %w", err)

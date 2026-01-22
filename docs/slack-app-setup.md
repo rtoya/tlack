@@ -2,20 +2,32 @@
 
 tlackを使用するためのSlack App作成手順です。
 
-## 概要
+## クイックセットアップ（推奨）
 
-tlackはSlack APIを使用してメッセージの投稿を行います。そのためにSlack Appを作成し、適切な権限を付与する必要があります。
+`tlack init` コマンドを実行すると、ワンクリックでSlack Appを作成できるリンクが表示されます：
+
+```bash
+tlack init
+```
+
+表示されるリンクをクリックすると、必要な設定が事前入力された状態でSlack Appを作成できます。
+
+## 手動セットアップ
 
 ### 認証方式
 
 | 方式 | 説明 | 推奨 |
 |------|------|------|
-| OAuth | `tlack login`でブラウザ認証 | チーム配布向け |
 | 手動トークン | 設定ファイルにトークンを直接記入 | 個人利用向け |
-
-## Slack App作成手順
+| OAuth | `tlack login`でブラウザ認証 | チーム配布向け |
 
 ### Step 1: Slack Appを作成
+
+**方法A: ワンクリック作成（推奨）**
+
+`tlack init` で表示されるリンクをクリックしてください。必要なスコープが自動設定されます。
+
+**方法B: 手動作成**
 
 1. [Slack API](https://api.slack.com/apps) にアクセス
 2. **「Create New App」** をクリック
@@ -25,7 +37,9 @@ tlackはSlack APIを使用してメッセージの投稿を行います。その
    - **Pick a workspace**: 使用するワークスペースを選択
 5. **「Create App」** をクリック
 
-### Step 2: OAuth スコープを設定
+### Step 2: OAuth スコープを設定（手動作成の場合のみ）
+
+ワンクリック作成を使用した場合、この手順はスキップできます。
 
 1. 左メニューから **「OAuth & Permissions」** を選択
 2. **「Scopes」** セクションまでスクロール
@@ -36,7 +50,6 @@ tlackはSlack APIを使用してメッセージの投稿を行います。その
 |---------|------|------|
 | `channels:read` | チャンネル一覧の取得、チャンネル名からIDへの解決 | Yes |
 | `chat:write` | メッセージの投稿 | Yes |
-| `groups:read` | プライベートチャンネルの一覧取得 | Optional |
 
 ### Step 3: Redirect URLを設定（OAuth認証を使用する場合）
 
@@ -56,16 +69,16 @@ tlackはSlack APIを使用してメッセージの投稿を行います。その
 
 ### Step 5: 認証情報を取得
 
+#### 手動トークンを使用する場合（推奨）
+
+1. **「OAuth & Permissions」** ページから **「User OAuth Token」** をコピー
+
 #### OAuth認証を使用する場合
 
 1. 左メニューから **「Basic Information」** を選択
 2. **「App Credentials」** セクションから以下を取得:
    - **Client ID**
    - **Client Secret**
-
-#### 手動トークンを使用する場合
-
-1. **「OAuth & Permissions」** ページから **「User OAuth Token」** をコピー
 
 ## tlackの設定
 
